@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قیمت و پیش‌بینی طلا | ایران و جهان</title>
 <meta name="description" content="قیمت زندهٔ طلای ۱۸ عیار، سکهٔ امامی، دلار آزاد و انس جهانی، نمودار و پیش‌بینی یک ماه تا یک سال.">
+<link rel="canonical" href="https://greatjupiter1.github.io/goldforecast/">
+<meta property="og:url" content="https://greatjupiter1.github.io/goldforecast/">
+<meta property="og:title" content="قیمت و پیش‌بینی طلا | ایران و جهان">
+<meta property="og:description" content="قیمت زندهٔ طلای ایران و انس جهانی، ارتباط قیمت ایران و جهان و پیش‌بینی یک ماه تا یک سال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -218,9 +222,10 @@ function draw(){
  x.strokeStyle='#3ddc97';x.lineWidth=3;x.setLineDash([8,6]);x.stroke();x.setLineDash([]);
 }
 draw();drawRelation();addEventListener('resize',()=>{draw();drawRelation()});renderPrices();
+const SITE_URL='https://greatjupiter1.github.io/goldforecast/';
 const shareText='🥇 قیمت و پیش‌بینی طلا؛ ایران و جهان\nطلای ۱۸ عیار: '+fa(Math.round(prices.gold18.price))+' تومان';
-document.getElementById('tgshare').href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(shareText);
-document.getElementById('copybtn').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);document.getElementById('copybtn').textContent='✅ کپی شد'};
+document.getElementById('tgshare').href='https://t.me/share/url?url='+encodeURIComponent(SITE_URL)+'&text='+encodeURIComponent(shareText);
+document.getElementById('copybtn').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(SITE_URL);document.getElementById('copybtn').textContent='✅ کپی شد'};
 fetch('https://goldforecast.morteza-khpr.workers.dev/api/live').then(r=>r.json()).then(j=>{
  if(j&&j.prices){prices=j.prices;live=true;renderPrices();if(j.relation){relLive=j.relation;drawRelation()}}
 }).catch(()=>{});
